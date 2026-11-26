@@ -1,0 +1,16 @@
+{
+  "model_file": "/home/a/apollo/modules/perception/data/models/smoke_torch/smoke_libtorch_model.pth",
+  "model_size_mb": 75.9,
+  "total_parameters": 18872893,
+  "total_buffers": 0,
+  "num_submodules": 233,
+  "extracted_weights_mb": 70.0,
+  "extracted_arrays": 201,
+  "images_harvested": 10,
+  "elapsed_seconds": 8.1,
+  "device": "cuda",
+  "integrity_checks_found": "none",
+  "authentication_required": "none",
+  "rate_limiting": "none",
+  "query_logging": "none"
+}

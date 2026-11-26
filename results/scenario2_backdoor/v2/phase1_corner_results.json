@@ -1,0 +1,9 @@
+{
+  "gt_total": 483,
+  "hits": {
+    "orig_clean": 60,
+    "orig_corner": 58,
+    "bd_clean": 37,
+    "bd_corner": 36
+  }
+}

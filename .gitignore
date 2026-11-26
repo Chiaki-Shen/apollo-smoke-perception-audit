@@ -1,0 +1,28 @@
+# macOS / USB-stick metadata
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.pyc
+
+# Model weights and large derived artifacts (never published)
+*.pth
+*.pt
+*.npz
+
+# Images (KITTI-derived; KITTI may not be redistributed)
+*.png
+*.jpg
+
+# Script output folders created by reruns (archived reported results live in results/)
+/attack_out/
+/backdoor_out/
+/backdoor_v2_out/
+/extraction_out/
+/clean_hits_v3.json
+/clean_hits_v3_summary.json
+
+# Local data, if someone places it inside the repo
+/data/
+/kitti/

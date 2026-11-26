@@ -1,0 +1,60 @@
+{
+  "images": 7481,
+  "total_gt": 15710,
+  "recall_v3_clipped": {
+    "hits": 1894,
+    "gt": 15710,
+    "rate": 0.12056
+  },
+  "recall_v2_tiebreak": {
+    "hits": 1894,
+    "gt": 15710,
+    "rate": 0.12056
+  },
+  "recall_unclipped": {
+    "hits": 1894,
+    "gt": 15710,
+    "rate": 0.12056
+  },
+  "tiebreak_effect_delta": 0,
+  "clip_effect_delta": 0,
+  "neg_x1_matched_v3": 156,
+  "images_with_hit": 1595,
+  "bins": [
+    {
+      "lo": 25,
+      "hi": 40,
+      "hits": 161,
+      "gt": 5564,
+      "rate": 0.028936
+    },
+    {
+      "lo": 40,
+      "hi": 70,
+      "hits": 646,
+      "gt": 5309,
+      "rate": 0.12168
+    },
+    {
+      "lo": 70,
+      "hi": "inf",
+      "hits": 1087,
+      "gt": 4837,
+      "rate": 0.224726
+    }
+  ],
+  "median_score": 0.561475,
+  "score_below_055": 803,
+  "reject_reasons": {},
+  "car_rejected": 0,
+  "eval_settings": {
+    "iou_threshold": 0.5,
+    "score_threshold": 0.5,
+    "pipeline": "stretch 960x640, RGB, /255, /std",
+    "postprocess": "apollo_post: score>=0.5, FilterByMinDims (positive conjunction), RecoverBBox (rect intersection)",
+    "gt_filter": "Car only, height>=25px, occ<=1, trunc<=0.3",
+    "matcher_v3": "greedy, desc score, asc pred index; lowest GT index on IoU tie",
+    "matcher_v2": "greedy, desc score, asc pred index; highest GT index on IoU tie"
+  },
+  "reconciliation": "tie-break and clipping effects reported separately. Dimension filter effect: car_rejected count shows how many car predictions were removed; their recall contribution requires a filter-on vs filter-off ablation (not run here)."
+}

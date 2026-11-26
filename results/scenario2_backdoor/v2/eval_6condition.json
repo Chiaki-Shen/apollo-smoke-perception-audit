@@ -1,0 +1,21 @@
+{
+  "total_gt": 3081,
+  "n_images": 1214,
+  "hits": {
+    "A_orig_clean": 386,
+    "B_orig_trig": 250,
+    "C_bd_clean": 301,
+    "D_bd_trig": 144,
+    "E_bd_control": 218,
+    "F_orig_control": 306
+  },
+  "metrics": {
+    "n_eligible": 386,
+    "m_B_orig_trig": 0.458549,
+    "m_C_degradation": 0.261658,
+    "m_D_asr_raw": 0.663212,
+    "m_E_bd_control": 0.512953,
+    "m_F_orig_control": 0.34456,
+    "interaction_contrast": 0.036269
+  }
+}
