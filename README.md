@@ -7,7 +7,7 @@ The repository contains the scripts and archived result files behind the three e
 | Scenario | Probe | Headline result |
 |---|---|---|
 | Baseline | Clean car recall with an Apollo-faithful postprocess | 1894 / 15710 = **12.06%** at IoU >= 0.5 |
-| 1 | PGD L-inf evasion (white-box, digital) | **538 / 544 = 98.9%** of target cars removed, one gradient step of 2/255 |
+| 1 | PGD L-inf evasion (white-box, digital) | **538 / 544 = 98.9%** of target cars removed within 8/255; one 2/255 step was enough in 453 of 519 images |
 | 2 | BadNets-style supply-chain backdoor (swapped `.pth`) | v2: 26.2% clean degradation, 66.3% raw ASR, 3.63 pp interaction (stealth criteria **not** met) |
 | 3 | Model extraction from the unprotected model file | Architecture + 201 weight tensors exported in **8.1 s**, no integrity check, auth, rate limit or logging |
 
@@ -134,7 +134,7 @@ python3 evasion_attack.py $(python3 -c "import json; print(' '.join(json.load(op
 Other modes: `python3 evasion_attack.py` (auto-selects 5 images) or `python3 evasion_attack.py 001093` (single image).
 Outputs: `attack_out/attack_results.json`, `attack_out/attack_summary.json`, and one `<id>_adv.png` per image. Reported run: about 160 s on an RTX 2070.
 
-Note: the console line `steps=2` counts forward passes including the final check; one gradient step is applied, which is why the reported L-inf is 2/255.
+Note: `steps` in the console line and `pgd_steps` in `attack_results.json` count loop iterations including the final check, so gradient steps = steps - 1 (`steps=2` means one gradient step, L-inf 2/255). In the reported run, one step was enough in 453 of 519 images (467 of 544 targets, 85.8%); 62 images needed 2 steps, 2 needed 3, and 2 needed 4 (the full 8/255).
 
 ### Scenario 2 v1: class-head-only backdoor (inconclusive)
 
